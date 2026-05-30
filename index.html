@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0A0E1A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Plano 40 Dias" />
+  <meta name="description" content="Checklist do Projeto Dr. Guili Pech — 40 dias para o produto ficar pronto" />
+  <title>Plano 40 Dias — Dr. Guili Pech</title>
+
+  <!-- PWA Manifest inline via JS -->
+  <link rel="manifest" href="#" id="manifest-placeholder" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@300;400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0A0E1A;
+      --surface:   #111827;
+      --surface2:  #1C2333;
+      --surface3:  #232d42;
+      --text:      #F9FAFC;
+      --text2:     #94A3B8;
+      --accent:    #5B5FEF;
+      --green:     #2EE5A8;
+      --cyan:      #2DD4BF;
+      --red:       #EF4444;
+      --yellow:    #EAB308;
+      --border:    rgba(255,255,255,0.07);
+      --radius:    12px;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --font-serif:'Fraunces', serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── HEADER ── */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10,14,26,0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px;
+    }
+    .app-header-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .app-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 2px;
+    }
+    .app-title {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--text);
+      line-height: 1.2;
+    }
+    .progress-pill {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--green);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* ── PROGRESS BAR ── */
+    .global-progress-wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 12px 20px 0;
+    }
+    .global-progress-bar-bg {
+      height: 4px;
+      background: var(--surface2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .global-progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--green));
+      border-radius: 999px;
+      transition: width 0.5s ease;
+    }
+
+    /* ── MAIN ── */
+    .main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 24px 16px 80px;
+    }
+
+    /* ── FASE HEADER ── */
+    .fase-header {
+      margin-top: 36px;
+      margin-bottom: 16px;
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius);
+    }
+    .fase-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .fase-title {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--text);
+    }
+
+    /* ── DIA CARD ── */
+    .dia-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .dia-card.all-done {
+      border-color: rgba(46,229,168,0.25);
+    }
+    .dia-card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .dia-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text2);
+      background: var(--surface2);
+      border-radius: 6px;
+      padding: 3px 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .dia-card.all-done .dia-badge {
+      color: var(--green);
+      background: rgba(46,229,168,0.1);
+    }
+    .dia-titulo {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      flex: 1;
+    }
+    .dia-chevron {
+      color: var(--text2);
+      font-size: 12px;
+      transition: transform 0.25s;
+      flex-shrink: 0;
+    }
+    .dia-card.open .dia-chevron { transform: rotate(180deg); }
+
+    /* ── TAREFAS ── */
+    .tarefas-wrap {
+      display: none;
+      padding: 0 16px 16px;
+      border-top: 1px solid var(--border);
+    }
+    .dia-card.open .tarefas-wrap { display: block; }
+
+    .tarefa-item {
+      margin-top: 12px;
+    }
+    .tarefa-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    /* Custom checkbox */
+    .tarefa-check {
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--surface3);
+      border-radius: 5px;
+      flex-shrink: 0;
+      margin-top: 1px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, border-color 0.2s;
+      background: var(--surface2);
+    }
+    .tarefa-check.checked {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .tarefa-check svg {
+      opacity: 0;
+      transition: opacity 0.15s;
+    }
+    .tarefa-check.checked svg { opacity: 1; }
+
+    /* Texto com risco */
+    .tarefa-texto {
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.55;
+      position: relative;
+      flex: 1;
+      transition: color 0.2s;
+    }
+    .tarefa-texto.riscado {
+      color: var(--text2);
+    }
+    .tarefa-texto::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 0;
+      height: 2px;
+      background: var(--red);
+      border-radius: 1px;
+      transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .tarefa-texto.riscado::after { width: 100%; }
+
+    /* Notas dropdown */
+    .notas-wrap {
+      margin-top: 8px;
+      margin-left: 30px;
+      overflow: hidden;
+      max-height: 0;
+      transition: max-height 0.3s ease;
+    }
+    .notas-wrap.open { max-height: 160px; }
+    .notas-textarea {
+      width: 100%;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.5;
+      padding: 10px 12px;
+      resize: none;
+      height: 96px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .notas-textarea::placeholder { color: var(--text2); }
+    .notas-textarea:focus { border-color: var(--accent); }
+    .notas-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--text2);
+      margin-bottom: 4px;
+    }
+
+    /* ── STATS FOOTER ── */
+    .stats-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(10,14,26,0.95);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border);
+      padding: 12px 20px;
+      z-index: 100;
+    }
+    .stats-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .stat-item {
+      text-align: center;
+    }
+    .stat-num {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--green);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 10px;
+      color: var(--text2);
+      margin-top: 2px;
+      white-space: nowrap;
+    }
+    .stat-divider {
+      width: 1px;
+      height: 32px;
+      background: var(--border);
+    }
+
+    /* ── EMPTY / INTRO ── */
+    .intro-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 8px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .intro-icon {
+      font-size: 24px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .intro-text { font-size: 13px; color: var(--text2); line-height: 1.6; }
+    .intro-text strong { color: var(--text); }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--surface3); border-radius: 4px; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 480px) {
+      .app-title { font-size: 17px; }
+      .main { padding: 20px 12px 80px; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="root"></div>
+
+<script>
+// ── INLINE MANIFEST (PWA) ──────────────────────────────────────────
+const manifestData = {
+  name: "Plano 40 Dias — Dr. Guili Pech",
+  short_name: "Plano 40 Dias",
+  description: "Checklist do Projeto Coração Inteligente",
+  start_url: ".",
+  display: "standalone",
+  background_color: "#0A0E1A",
+  theme_color: "#0A0E1A",
+  icons: [
+    { src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='32' fill='%230A0E1A'/%3E%3Ctext x='96' y='130' font-size='100' text-anchor='middle' fill='%232EE5A8'%3E❤%3C/text%3E%3C/svg%3E", sizes: "192x192", type: "image/svg+xml" },
+    { src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='80' fill='%230A0E1A'/%3E%3Ctext x='256' y='350' font-size='280' text-anchor='middle' fill='%232EE5A8'%3E❤%3C/text%3E%3C/svg%3E", sizes: "512x512", type: "image/svg+xml" }
+  ]
+};
+const blob = new Blob([JSON.stringify(manifestData)], { type: 'application/json' });
+const manifestURL = URL.createObjectURL(blob);
+document.getElementById('manifest-placeholder').href = manifestURL;
+
+// ── SERVICE WORKER ─────────────────────────────────────────────────
+if ('serviceWorker' in navigator) {
+  const swCode = `
+    const CACHE = 'plano40-v1';
+    self.addEventListener('install', e => {
+      e.waitUntil(caches.open(CACHE).then(c => c.addAll(['.'])));
+      self.skipWaiting();
+    });
+    self.addEventListener('activate', e => {
+      e.waitUntil(caches.keys().then(keys =>
+        Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))
+      ));
+      self.clients.claim();
+    });
+    self.addEventListener('fetch', e => {
+      e.respondWith(
+        caches.match(e.request).then(r => r || fetch(e.request).catch(() => caches.match('.')))
+      );
+    });
+  `;
+  const swBlob = new Blob([swCode], { type: 'application/javascript' });
+  const swURL = URL.createObjectURL(swBlob);
+  navigator.serviceWorker.register(swURL).catch(() => {});
+}
+</script>
+
+<script>
+// ── DADOS: PLANO 40 DIAS ───────────────────────────────────────────
+const PLANO = [
+  { dia:1, fase:"FASE 1 — Estabilização do Clone", titulo:"Urgências Críticas", tarefas:["Resolver acesso da aluna Josi ao curso (15 min — cliente pagante sem acesso há 12+ dias)","Aumentar delay do clone no Make de 10s para 30s (reduz bugs de 35% para ~5%)","Adicionar fallback: 'Se resposta contém {{ → não enviar' no Make"] },
+  { dia:2, fase:"FASE 1 — Estabilização do Clone", titulo:"Correções no Classificador", tarefas:["Separar prompt de dúvida médica do prompt de consulta no Dify","Adicionar categoria 'conteúdo não-texto' no classificador (elimina loops com stories/reels)","Testar 5 interações reais e documentar resultados"] },
+  { dia:3, fase:"FASE 1 — Estabilização do Clone", titulo:"Follow-up Pós-PDF", tarefas:["Criar nó de follow-up 24h nos 14 fluxos de PDF no ManyChat (drag-and-drop no canvas)","Copiar texto de follow-up pronto (convite Telegram + pergunta engajadora) para cada fluxo","Testar 1 fluxo completo do início ao fim"] },
+  { dia:4, fase:"FASE 1 — Estabilização do Clone", titulo:"Reativação do Telegram", tarefas:["Gravar 3 audioclasses iniciais para o canal Telegram (5–10 min cada: colesterol, pressão, músculo)","Publicar as 3 audioclasses no canal","Criar mensagem de boas-vindas fixada no canal"] },
+  { dia:5, fase:"FASE 1 — Estabilização do Clone", titulo:"Captura de Email", tarefas:["Configurar ScoreApp com quiz 'Descubra sua Idade do Coração' (nome, email, 5 perguntas básicas)","Criar integração ScoreApp → ManyChat (tag automática por resultado)","Testar fluxo completo: quiz → resultado → email de boas-vindas"] },
+  { dia:6, fase:"FASE 1 — Estabilização do Clone", titulo:"Validação e Ajustes", tarefas:["Revisar todos os 14 fluxos de PDF: verificar se follow-up está ativo em cada um","Checar se o clone responde corretamente às 4 categorias (amenidades, consulta, dúvida, curso)","Documentar bugs encontrados e corrigir os 2 mais críticos"] },
+  { dia:7, fase:"FASE 1 — Estabilização do Clone", titulo:"Revisão da Semana 1", tarefas:["Verificar métricas: interações do clone, erros, follow-ups disparados","Confirmar que Josi e casos similares estão com acesso normalizado","Planejar ajustes para a semana 2 com base nos dados"] },
+  { dia:8, fase:"FASE 2 — Segundo Classificador e Vendas Ativas", titulo:"Arquitetura do Segundo Classificador", tarefas:["Criar prompt do Classificador 2 no Dify: médico / prescritor / leigo","Mapear no Make o fluxo cascata: Classificador 1 → se DÚVIDA ou CURSO → Classificador 2","Criar 3 rotas distintas no Make (uma por perfil)"] },
+  { dia:9, fase:"FASE 2 — Segundo Classificador e Vendas Ativas", titulo:"Agente Vendedor por Perfil", tarefas:["Criar prompt do agente vendedor para MÉDICOS (oferta: curso suplementação R$197)","Criar prompt do agente vendedor para LEIGOS (oferta: programa saúde preventiva R$397)","Criar prompt do agente vendedor para PRESCRITORES (oferta: curso + consultoria)"] },
+  { dia:10, fase:"FASE 2 — Segundo Classificador e Vendas Ativas", titulo:"Tags e Segmentação", tarefas:["Criar tags automáticas no ManyChat por perfil: #medico, #prescritor, #leigo","Configurar Make para enviar tag ao ManyChat após classificação","Testar fluxo completo com 3 mensagens simuladas (uma por perfil)"] },
+  { dia:11, fase:"FASE 2 — Segundo Classificador e Vendas Ativas", titulo:"Ativação do Clone Vendedor", tarefas:["Ativar fluxo de vendas ativo no Make após classificação","Testar com 5–10 interações reais e monitorar respostas","Ajustar tom do agente vendedor se necessário"] },
+  { dia:12, fase:"FASE 2 — Segundo Classificador e Vendas Ativas", titulo:"Sequências de Email — Parte 1", tarefas:["Configurar Sequência 1 (Colesterol, 7 emails) no ManyChat ou Brevo — copiar textos prontos","Configurar Sequência 2 (Hábitos e Longevidade, 5 emails)","Testar disparo automático da Sequência 1 para um email de teste"] },
+  { dia:13, fase:"FASE 2 — Segundo Classificador e Vendas Ativas", titulo:"Sequências de Email — Parte 2", tarefas:["Configurar Sequência 3 (Suplementação Inteligente, 5 emails)","Configurar Sequência 4 (Coração e Prevenção, 5 emails)","Ativar todas as 4 sequências para novos leads"] },
+  { dia:14, fase:"FASE 2 — Segundo Classificador e Vendas Ativas", titulo:"Revisão da Semana 2", tarefas:["Verificar métricas: leads nas sequências, open rate, CTR","Confirmar que o segundo classificador está funcionando corretamente","Disparar Sequência 1 para a base existente de 548 leads"] },
+  { dia:15, fase:"FASE 3 — Produto Rápido: Mini-curso", titulo:"Estrutura do Mini-curso", tarefas:["Definir estrutura das 5 aulas do mini-curso 'Entenda Seu Risco Cardíaco' (15–20 min cada)","Aula 1: O que é risco cardiovascular e como se calcula","Aula 2: Pressão, IMC e o que os números realmente significam"] },
+  { dia:16, fase:"FASE 3 — Produto Rápido: Mini-curso", titulo:"Gravação — Parte 1", tarefas:["Gravar Aula 1: O que é risco cardiovascular (15–20 min)","Gravar Aula 2: Pressão, IMC e o que os números significam (15–20 min)","Fazer upload das aulas no MemberKit"] },
+  { dia:17, fase:"FASE 3 — Produto Rápido: Mini-curso", titulo:"Gravação — Parte 2", tarefas:["Gravar Aula 3: O que é Escore de Cálcio e quando fazer (15–20 min)","Gravar Aula 4: Quando medicar — estatinas, aspirina e o que a ciência diz (15–20 min)","Fazer upload das aulas no MemberKit"] },
+  { dia:18, fase:"FASE 3 — Produto Rápido: Mini-curso", titulo:"Gravação — Parte 3 + Bônus", tarefas:["Gravar Aula 5: O que fazer agora — plano de primeira semana (15–20 min)","Criar PDF bônus: 'Plano de Primeira Semana' (usar template pronto)","Configurar entrega automática do PDF no MemberKit"] },
+  { dia:19, fase:"FASE 3 — Produto Rápido: Mini-curso", titulo:"Checklist + Isca Digital", tarefas:["Criar PDF 'Os 5 Exames que Todo Adulto Deveria Fazer Antes dos 50' (6–8 páginas)","Configurar venda direta via Hotmart a R$27–47","Criar sequência de 3 emails pós-compra do checklist → oferta do mini-curso"] },
+  { dia:20, fase:"FASE 3 — Produto Rápido: Mini-curso", titulo:"Página de Vendas", tarefas:["Criar página de vendas do mini-curso na Hotmart (R$97–197)","Gravar VSL de 5–8 min: apresentação do mini-curso + demonstração do conteúdo","Configurar order bump: checklist R$27 como complemento do mini-curso"] },
+  { dia:21, fase:"FASE 3 — Produto Rápido: Mini-curso", titulo:"Lançamento do Mini-curso", tarefas:["Enviar email de lançamento para base de 548 leads","Publicar post no Instagram anunciando o mini-curso","Ativar clone vendedor para direcionar leigos ao mini-curso"] },
+  { dia:22, fase:"FASE 4 — Programa Coração Inteligente: Estrutura", titulo:"Validação Médica dos Scores", tarefas:["Revisar e validar os 3 scores: Framingham BMI, SARC-F, PHQ-9","Confirmar fórmulas matemáticas do Framingham BMI (D'Agostino 2008, Circulation)","Definir pontos de corte e categorias (verde/amarelo/vermelho) para cada score"] },
+  { dia:23, fase:"FASE 4 — Programa Coração Inteligente: Estrutura", titulo:"Estrutura das 12 Semanas", tarefas:["Definir cronograma das 12 semanas do programa (o que acontece em cada semana)","Definir frequência de avaliações: semana 1, semana 7, semana 12","Criar comunidade no Telegram/WhatsApp para alunos do programa"] },
+  { dia:24, fase:"FASE 4 — Programa Coração Inteligente: Estrutura", titulo:"Gravação dos Vídeos Explicativos", tarefas:["Gravar vídeo explicativo do Score Cardiovascular (Framingham) — 10–15 min","Gravar vídeo explicativo do SARC-F (sarcopenia) — 10–15 min","Fazer upload dos vídeos no MemberKit ou YouTube (não listado)"] },
+  { dia:25, fase:"FASE 4 — Programa Coração Inteligente: Estrutura", titulo:"Material Didático", tarefas:["Gravar vídeo explicativo do PHQ-9 (saúde mental) — 10–15 min","Criar PDF: 'Guia de Interpretação dos Seus Resultados' (8–10 páginas)","Criar PDF: 'Escala de Borg — Como Treinar na Zona Certa'"] },
+  { dia:26, fase:"FASE 4 — Programa Coração Inteligente: Estrutura", titulo:"Desenvolvimento do Webapp — Parte 1", tarefas:["Implementar Tela 1 (Boas-vindas) e Tela 2 (Score Framingham) no React","Implementar lógica de cálculo do Framingham BMI com validação dos campos","Testar cálculo com 5 perfis diferentes e comparar com calculadora de referência"] },
+  { dia:27, fase:"FASE 4 — Programa Coração Inteligente: Estrutura", titulo:"Desenvolvimento do Webapp — Parte 2", tarefas:["Implementar Tela 3 (SARC-F) e Tela 4 (PHQ-9) com alerta de crise (CVV: 188)","Implementar Tela 5 (transição animada) e Tela 6 (visão geral com gráfico radar)","Testar fluxo completo das 4 telas de perguntas"] },
+  { dia:28, fase:"FASE 4 — Programa Coração Inteligente: Estrutura", titulo:"Desenvolvimento do Webapp — Parte 3", tarefas:["Implementar Tela 7 (cardiovascular): velocímetro SVG + percentil + '100 pessoas'","Implementar Tela 8 (força muscular): termômetro SVG + orientações por faixa","Implementar Tela 9 (saúde mental): semáforo SVG + orientações por faixa"] },
+  { dia:29, fase:"FASE 5 — Webapp: Resultados e PDF", titulo:"Desenvolvimento do Webapp — Parte 4", tarefas:["Implementar Tela 10 (plano da primeira semana): 3 cards de ação + tabela planner 7 dias","Implementar geração de PDF com html2pdf.js (scores + plano + disclaimer)","Implementar persistência de histórico via localStorage"] },
+  { dia:30, fase:"FASE 5 — Webapp: Resultados e PDF", titulo:"Desenvolvimento do Webapp — Parte 5", tarefas:["Implementar Tela 11 (histórico): tabela comparativa + gráfico de linha (Chart.js)","Implementar as 15 orientações personalizadas (3 faixas × 3 scores) com cards accordion","Testar fluxo completo do webapp do início ao fim com 3 perfis diferentes"] },
+  { dia:31, fase:"FASE 5 — Webapp: Resultados e PDF", titulo:"Revisão Médica do Webapp", tarefas:["Dr. Guili revisa todos os textos das 15 orientações personalizadas","Dr. Guili valida os pontos de corte e categorias de cada score","Ajustar textos com base no feedback do Dr. Guili"] },
+  { dia:32, fase:"FASE 5 — Webapp: Resultados e PDF", titulo:"Links e Conteúdo Complementar", tarefas:["Substituir todos os links placeholder (#) pelos links reais dos vídeos do Dr. Guili","Adicionar links para artigos e referências científicas nas orientações","Testar todos os links e confirmar que abrem corretamente"] },
+  { dia:33, fase:"FASE 5 — Webapp: Resultados e PDF", titulo:"Integração com Hyperframes Reel Engine", tarefas:["Integrar webapp de scores como rota protegida no Hyperframes Reel Engine V2","Configurar autenticação: usuário precisa estar logado para acessar","Salvar resultados de cada avaliação no banco de dados (tRPC)"] },
+  { dia:34, fase:"FASE 5 — Webapp: Resultados e PDF", titulo:"Testes de Qualidade", tarefas:["Testar webapp em mobile (iOS e Android) — verificar responsividade","Testar geração de PDF em diferentes navegadores","Testar persistência de histórico: fechar e reabrir o app e verificar se dados foram salvos"] },
+  { dia:35, fase:"FASE 5 — Webapp: Resultados e PDF", titulo:"Página de Vendas do Programa", tarefas:["Criar página de vendas do Programa Coração Inteligente (R$297–497)","Gravar VSL de 5–8 min: demonstração do webapp + depoimento de beta-tester","Configurar checkout na Hotmart com acesso automático ao webapp"] },
+  { dia:36, fase:"FASE 6 — Lançamento e Escala", titulo:"Aquecimento da Base", tarefas:["Iniciar sequência de aquecimento por email para a base de 548 leads (3 emails em 3 dias)","Publicar 3 posts no Instagram sobre 'idade do coração' e 'scores de saúde'","Ativar clone vendedor para direcionar leigos ao programa"] },
+  { dia:37, fase:"FASE 6 — Lançamento e Escala", titulo:"Recuperação de Carrinho Abandonado", tarefas:["Configurar recuperação de carrinho abandonado via Make + Hotmart","Ativar 3 emails automáticos de recuperação (textos prontos no doc)","Configurar envio automático da URL do ScoreApp para leads via Make"] },
+  { dia:38, fase:"FASE 6 — Lançamento e Escala", titulo:"Lançamento Soft do Programa", tarefas:["Enviar email de lançamento para base de 548 leads","Publicar post de lançamento no Instagram com link para a página de vendas","Monitorar primeiras vendas e responder dúvidas no DM"] },
+  { dia:39, fase:"FASE 6 — Lançamento e Escala", titulo:"Primeiro Encontro ao Vivo", tarefas:["Realizar primeiro encontro ao vivo com alunos (Zoom/Meet, 1h)","Coletar feedback dos primeiros alunos (formulário Google Forms)","Ajustar webapp e materiais com base no feedback"] },
+  { dia:40, fase:"FASE 6 — Lançamento e Escala", titulo:"Análise e Próximos Passos", tarefas:["Analisar métricas dos 40 dias: vendas, conversão email, CTR clone, engajamento Instagram","Decidir sobre segundo curso (Exames Cardiológicos) com base nos dados de demanda","Planejar próximos 30 dias: otimização, escala e tráfego pago"] }
+];
+
+// ── STORAGE ────────────────────────────────────────────────────────
+const STORAGE_KEY = 'guili_plano40_v1';
+
+function loadState() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; }
+  catch { return {}; }
+}
+
+function saveState(state) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+  catch {}
+}
+
+// ── UTILS ──────────────────────────────────────────────────────────
+function taskId(dia, idx) { return `d${dia}_t${idx}`; }
+function noteId(dia, idx) { return `d${dia}_n${idx}`; }
+
+function totalTarefas() { return PLANO.reduce((a, d) => a + d.tarefas.length, 0); }
+function countDone(state) { return Object.keys(state).filter(k => k.startsWith('d') && k.includes('_t') && state[k] === true).length; }
+
+// ── APP ────────────────────────────────────────────────────────────
+(function() {
+  let state = loadState();
+  let openDias = {};  // which dia cards are expanded
+  let openNotas = {}; // which nota dropdowns are open
+
+  function pct() {
+    const done = countDone(state);
+    const total = totalTarefas();
+    return total > 0 ? Math.round((done / total) * 100) : 0;
+  }
+
+  function render() {
+    const done = countDone(state);
+    const total = totalTarefas();
+    const p = pct();
+
+    // Group by fase
+    const fases = [];
+    let currentFase = null;
+    PLANO.forEach(dia => {
+      if (!currentFase || currentFase.nome !== dia.fase) {
+        currentFase = { nome: dia.fase, dias: [] };
+        fases.push(currentFase);
+      }
+      currentFase.dias.push(dia);
+    });
+
+    let html = `
+      <header class="app-header">
+        <div class="app-header-inner">
+          <div>
+            <div class="app-eyebrow">// Projeto Coração Inteligente</div>
+            <div class="app-title">Plano 40 Dias — Dr. Guili Pech</div>
+          </div>
+          <div class="progress-pill">${done}/${total} · ${p}%</div>
+        </div>
+      </header>
+      <div class="global-progress-wrap">
+        <div class="global-progress-bar-bg">
+          <div class="global-progress-bar-fill" style="width:${p}%"></div>
+        </div>
+      </div>
+      <main class="main">
+        <div class="intro-banner">
+          <div class="intro-icon">📋</div>
+          <div class="intro-text">
+            <strong>Como usar:</strong> Toque em um dia para expandir as tarefas. Marque cada tarefa quando concluída — o risco vermelho confirma. Toque na tarefa marcada para abrir o campo de anotações. Tudo fica salvo automaticamente no seu dispositivo.
+          </div>
+        </div>
+    `;
+
+    fases.forEach(fase => {
+      html += `
+        <div class="fase-header">
+          <div class="fase-label">// Fase</div>
+          <div class="fase-title">${fase.nome}</div>
+        </div>
+      `;
+
+      fase.dias.forEach(diaObj => {
+        const diaKey = `dia_${diaObj.dia}`;
+        const isOpen = !!openDias[diaKey];
+        const allDone = diaObj.tarefas.every((_, i) => state[taskId(diaObj.dia, i)]);
+
+        html += `
+          <div class="dia-card ${isOpen ? 'open' : ''} ${allDone ? 'all-done' : ''}" id="card-${diaKey}">
+            <div class="dia-card-header" onclick="toggleDia('${diaKey}')">
+              <span class="dia-badge">Dia ${diaObj.dia}</span>
+              <span class="dia-titulo">${diaObj.titulo}</span>
+              <span class="dia-chevron">▼</span>
+            </div>
+            <div class="tarefas-wrap">
+        `;
+
+        diaObj.tarefas.forEach((tarefa, idx) => {
+          const tid = taskId(diaObj.dia, idx);
+          const nid = noteId(diaObj.dia, idx);
+          const checked = !!state[tid];
+          const notaOpen = !!openNotas[tid];
+          const notaVal = state[nid] || '';
+
+          html += `
+            <div class="tarefa-item">
+              <div class="tarefa-row" onclick="toggleTask('${tid}', '${diaObj.dia}', '${idx}')">
+                <div class="tarefa-check ${checked ? 'checked' : ''}">
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                    <path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <span class="tarefa-texto ${checked ? 'riscado' : ''}">${tarefa}</span>
+              </div>
+              <div class="notas-wrap ${checked && notaOpen ? 'open' : ''}" id="notas-${tid}">
+                <div class="notas-label">Anotações</div>
+                <textarea
+                  class="notas-textarea"
+                  placeholder="Adicione observações, links, próximos passos…"
+                  id="textarea-${tid}"
+                  onchange="saveNota('${nid}', this.value)"
+                  onclick="event.stopPropagation()"
+                >${notaVal}</textarea>
+              </div>
+            </div>
+          `;
+        });
+
+        html += `</div></div>`;
+      });
+    });
+
+    html += `</main>
+      <div class="stats-footer">
+        <div class="stats-inner">
+          <div class="stat-item">
+            <div class="stat-num">${done}</div>
+            <div class="stat-label">Concluídas</div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <div class="stat-num">${total - done}</div>
+            <div class="stat-label">Pendentes</div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <div class="stat-num">${p}%</div>
+            <div class="stat-label">Progresso</div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <div class="stat-num">${Math.ceil((total - done) / 3)}</div>
+            <div class="stat-label">Dias restantes</div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    document.getElementById('root').innerHTML = html;
+  }
+
+  window.toggleDia = function(diaKey) {
+    openDias[diaKey] = !openDias[diaKey];
+    render();
+    // Restore textarea values after re-render
+    restoreTextareas();
+  };
+
+  window.toggleTask = function(tid, dia, idx) {
+    const wasChecked = !!state[tid];
+    state[tid] = !wasChecked;
+
+    if (state[tid]) {
+      // Open notas when checking
+      openNotas[tid] = true;
+    } else {
+      // Close notas when unchecking
+      openNotas[tid] = false;
+    }
+
+    saveState(state);
+    render();
+    restoreTextareas();
+
+    // Scroll nota into view if just opened
+    if (state[tid]) {
+      setTimeout(() => {
+        const el = document.getElementById(`notas-${tid}`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 100);
+    }
+  };
+
+  window.saveNota = function(nid, value) {
+    state[nid] = value;
+    saveState(state);
+  };
+
+  function restoreTextareas() {
+    // After re-render, restore textarea values from state
+    Object.keys(state).forEach(key => {
+      if (key.includes('_n')) {
+        const el = document.getElementById(`textarea-${key.replace('_n', '_t')}`);
+        if (el && !el.value) el.value = state[key] || '';
+      }
+    });
+  }
+
+  // Initial render
+  render();
+})();
+</script>
+</body>
+</html>
